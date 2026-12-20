@@ -1,17 +1,14 @@
-import DashboardClient from '@/components/DashboardClient'
-import { getSession } from '@/lib/getSession'
-import React from 'react'
+import { redirect } from "next/navigation";
+import DashboardClient from "@/components/DashboardClient";
+import { getSession } from "@/lib/getSession";
 
-async function page() {
-  const session = await getSession()
-  return (
-    <>
-    <DashboardClient ownerId={session?.user?.id!} />
-    </>
+export default async function DashboardPage() {
+  const session = await getSession();
+  const userId = session?.user?.id;
 
-      
-    
-  )
+  if (!userId) {
+    redirect("/");
+  }
+
+  return <DashboardClient ownerId={userId} email={session?.user?.email} />;
 }
-
-export default page

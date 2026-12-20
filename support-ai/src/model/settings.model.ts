@@ -1,32 +1,46 @@
-import { model, Schema } from "mongoose";
-import mongoose from "mongoose";
+import mongoose, { Schema, type Model } from "mongoose";
 
-interface ISettings {
-    ownerId: String
-    businessName : string
-    supportEmail: string
-    knowledge : string
+export interface ISettings {
+  ownerId: string;
+  businessName: string;
+  supportEmail: string;
+  knowledge: string;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
-const settingsSchema = new Schema<ISettings>({
-    ownerId : {
-        type: String,
-        required :  true,
-        unique:true
+const settingsSchema = new Schema<ISettings>(
+  {
+    ownerId: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
     },
-      businessName : {
-        type: String,
-    
+    businessName: {
+      type: String,
+      default: "",
+      trim: true,
+      maxlength: 120,
     },
-      supportEmail : {
-        type: String,
-        
+    supportEmail: {
+      type: String,
+      default: "",
+      trim: true,
+      maxlength: 254,
     },
-      knowledge : {
-        type: String,
-        
+    knowledge: {
+      type: String,
+      default: "",
+      trim: true,
+      maxlength: 10000,
     },
-},{timestamps:true})
+  },
+  { timestamps: true }
+);
 
-const Settings = mongoose.models.Settings || model("Settings", settingsSchema)
-export default Settings
+const Settings: Model<ISettings> =
+  (mongoose.models.Settings as Model<ISettings> | undefined) ||
+  mongoose.model<ISettings>("Settings", settingsSchema);
+
+export default Settings;

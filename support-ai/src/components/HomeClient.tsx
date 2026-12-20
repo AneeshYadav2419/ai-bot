@@ -1,220 +1,289 @@
-"use client"
-import React, { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from "motion/react"
-import axios from 'axios'
-import { useRouter } from "next/navigation"
+"use client";
 
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
+import Navbar from "./Navbar";
 
-
-const HomeClient = ({ email }: { email?: string }) => {
-    const [loading, setLoading]  = useState(false)
-    const handleLogin = () => {
-        setLoading(true)
-        window.location.href = "/api/auth/login"
-    }
-    // const firstLetter = email[0].toUpperCase();
-    const firstLetter = email?.charAt(0).toUpperCase() || "";
-
-    const [open, setOpen] = useState(false);
-    const popupRef = useRef<HTMLDivElement>(null)
-    useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (popupRef.current && !popupRef.current.contains(e.target as Node))
-                setOpen(false);
-        }
-        document.addEventListener("mousedown", handler)
-        return () => document.removeEventListener("mousedown", handler)
-    }, [])
-
-    const navigate = useRouter()
-
-    const features = [
-        {
-            title: "Plug & Play",
-            desc: "Add the Chatbox to your site with s single script tag. "
-        },
-        {
-            title: "Admin Controlled",
-            desc: "Your Control exactly what the AI knows and answers. "
-        },
-        {
-            title: "Always online",
-            desc: "Your customers get instant support 24/7 "
-        }
-    ]
-
-    const  handleLogOut = async() => {
-        try {
-            const result = await axios.get("/api/auth/logout")
-                window.location.href = "/"
-
-        } catch (error) {
-            console.log(error)
-        }
-    }
-    return (
-        <div className='min-h-screen bg-linear-to-br from-white to bg-zinc-50 text-zinc-900 overflow-x-hidden '>
-            <motion.div
-
-                initial={{ y: 60, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
-                className='fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-xl border-b border-zinc-200'
-            >
-                <div className='max-w-7xl mx-auto px-6 h-16 flex items-center justify-between'>
-                    <div className='text-lg font-semibold tracking-tight'>Support <span className='text-zinc-400'>AI</span></div>
-                    {email ? <div className='relative' ref={popupRef}>
-                        <button className='w-10 h-10 rounded-full
-                        bg-black text-white flex items-center justify-center
-                        font-semibold
-                        hover:scale-105 transition'
-                            onClick={() => setOpen(!open)}>{firstLetter}</button>
-                        <AnimatePresence>
-                            {open && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: -6 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    exit={{ opacity: 0, y: -6 }}
-                                    className='absolute right-0 mt-3 w-44 bg-white rounded-xl
-                            shadow-xl border border-zinc-200 overflow-hidden'>
-                                    <button className='w-full text-left px-4 py-3 text-sm hover:bg-zinc-100'
-                                    onClick={() => navigate.push('/dashboard')}
-                                    >Dashboard</button>
-                                    <button className='block px-4 py-3 text-sm text-red-600 hover:bg-zinc-100'
-                                    onClick={handleLogOut}
-                                    >Logout</button>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div> : <button
-                        className='px-5 py-2 rounded-full bg-black text-white text-sm font-medium
-                hover:bg-zinc-800 transition disabled:opacity-60 flex items-center gap-2'
-                        onClick={handleLogin}
-                        disabled={loading}
-                    >
-                        {loading ? "Loading..." :"Login"}
-        
-                    </button>
-                    }
-
-                </div>
-
-            </motion.div>
-            <section className='pt-36 pb-28 px-6'>
-                <div className='max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 items-center'>
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={
-                            { opacity: 1, y: 0 }
-                        }
-                        transition={{ duration: 0.7 }}
-                    >
-                        <h1 className='text-4xl md:text-5xl font-semibold leading-tight'>
-                            AI Customer Support <br />
-                            Built for Modern Websites
-                        </h1>
-                        <p className='mt-6 text-lg text-zinc-600 max-w-xl'>
-                            Add a powerful AI Chatbot to your Website in Minutes.
-                            Let your Customers get Instant answers using your own Business knowledge.
-                        </p>
-                        <div className='mt-10 flex gap-4'>
-
-                            {email ? <button className='px-7 py-3 rounded-xl
-                            bg-black text-white font-medium hover:bg-zinc-800 transition
-                            disabled:opacity-60'
-                             onClick={() => navigate.push('/dashboard')}
-                            >
-                                Go To Dashboard
-                            </button> :
-                                <button className='px-7 py-3 rounded-xl
-                            bg-black text-white font-medium hover:bg-zinc-800 transition
-                            disabled:opacity-60'>
-                                    Get Started
-                                </button>
-                            }
-
-                            <button className='px-7 py-3 rounded-xl border border-zinc-300 text-zinc-700 hover:bg-zinc-100 transition'>Learn More</button>
-                        </div>
-
-                    </motion.div>
-
-                    <motion.div className='relative'
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.7, delay: 0.2 }}
-
-                    >
-                        <div className='rounded-2xl bg-white shadow-2xl border border-zinc-200 p-6'>
-                            <div className='text-sm text-zinc-500 mb-3'>Live Chat Preview</div>
-                            <div className='space-y-3'>
-                                <div className='bg-black text-white rounded-lg px-4 py-2 text-sm ml-auto w-fit'>
-                                    Do you offer Cash On delievery?
-                                </div>
-                                <div className='bg-zinc-100 rounded-lg px-4 py-2 text-sm w-fit'>
-                                    Yes,Cash on Delievery is available
-                                </div>
-                            </div>
-                            <motion.div
-                                animate={{ y: [0, -12, 0] }}
-                                transition={{ repeat: Infinity, duration: 3 }}
-                                className='absolute -bottom-6 -right-6
-                            w-14 h-14 rounded-full bg-black text-white
-                            flex items-center justify-center shadow-xl'
-                            >
-                                💬
-                            </motion.div>
-
-                        </div>
-
-                    </motion.div>
-
-                </div>
-
-            </section>
-            <section
-                id='feature'
-                className='bg-zinc-50 py-28 px-6 border-t border-zinc-200'>
-                <div className='max-w-5xl mx-auto'>
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: false }}
-                        transition={{ duration: 0.5 }}
-                        className='text-3xl font-semibold text-center'
-                    >
-                        Why Businesses Choose SupportAI
-
-                    </motion.h2>
-                    <div className='mt-16 grid grid-cols-1 md:grid-cols-3 gap-10'>
-                        {features.map((f, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{delay: index * 0.1}}
-                                viewport={{once: false}}
-                                className='bg-white rounded-2xl p-8 shadow-lg border border-zinc-200'
-                            >
-                                <h1 className='text-lg font-medium'>{f.title}</h1>
-                                <p className='mt-3 text-zinc-600 text-sm'>{f.desc}</p>
-
-                            </motion.div>
-                        ))}
-
-                    </div>
-                    <div>
-
-                    </div>
-                </div>
-
-            </section>
-            <footer className='py-10 text-center text-sm text-zinc-500'>
-                &copy; {new Date().getFullYear()} SupportAI. All rights reserved
-            </footer>
-
-        </div>
-    )
+interface HomeClientProps {
+  email?: string;
+  authError?: string;
 }
 
-export default HomeClient
+const FEATURES = [
+  {
+    title: "Plug & Play",
+    desc: "Embed the lightweight chat widget on any website with a single script tag — no build step required.",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </svg>
+    ),
+  },
+  {
+    title: "Admin Controlled",
+    desc: "Define your business profile, policies, and FAQs so the AI answers accurately from your own knowledge base.",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </svg>
+    ),
+  },
+  {
+    title: "Always Online",
+    desc: "Give your visitors instant, consistent customer support 24/7 with clear handoff to your support email.",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+    ),
+  },
+];
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Configure your knowledge base",
+    desc: "Add your business name, support email, FAQs, shipping policies, and refund details.",
+  },
+  {
+    step: "02",
+    title: "Copy your embed snippet",
+    desc: "Grab your unique script tag from the Embed page and paste it before </body>.",
+  },
+  {
+    step: "03",
+    title: "Go live instantly",
+    desc: "Visitors get immediate, brand-accurate responses powered by Gemini AI.",
+  },
+];
+
+export default function HomeClient({ email, authError }: HomeClientProps) {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  const handleLogin = () => {
+    if (loading) return;
+    setLoading(true);
+    window.location.href = "/api/auth/login";
+  };
+
+  const scrollToFeatures = () => {
+    document.getElementById("features")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-white via-zinc-50/60 to-zinc-50 text-zinc-900">
+      <Navbar email={email} />
+
+      <main className="flex-1">
+        {authError && (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6">
+            <div
+              role="alert"
+              className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span>{authError}</span>
+            </div>
+          </div>
+        )}
+
+        <section className="pt-20 pb-24 sm:pt-28 sm:pb-32 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 shadow-xs mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Powered by Gemini AI
+              </span>
+
+              <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.12] text-zinc-950">
+                AI Customer Support Built for Modern Websites
+              </h1>
+
+              <p className="mt-5 text-base sm:text-lg text-zinc-600 leading-relaxed max-w-xl">
+                Add a tailored AI chatbot to your website in minutes. Give your
+                customers instant, reliable answers grounded in your own business
+                knowledge.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                {email ? (
+                  <button
+                    type="button"
+                    onClick={() => router.push("/dashboard")}
+                    className="px-6 py-3 rounded-xl bg-zinc-950 text-white text-sm font-medium hover:bg-zinc-800 transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20"
+                  >
+                    Go to Dashboard
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleLogin}
+                    disabled={loading}
+                    className="px-6 py-3 rounded-xl bg-zinc-950 text-white text-sm font-medium hover:bg-zinc-800 transition-colors shadow-sm disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20"
+                  >
+                    {loading ? "Redirecting..." : "Get Started"}
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={scrollToFeatures}
+                  className="px-6 py-3 rounded-xl border border-zinc-300 bg-white text-zinc-700 text-sm font-medium hover:bg-zinc-50 hover:border-zinc-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900/20"
+                >
+                  Learn More
+                </button>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="relative"
+            >
+              <div className="rounded-2xl bg-white shadow-xl border border-zinc-200 overflow-hidden">
+                <div className="bg-zinc-950 text-white px-5 py-3.5 flex items-center justify-between">
+                  <div>
+                    <p className="text-sm font-semibold leading-tight">Customer Support</p>
+                    <p className="text-[11px] text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      AI Assistant · Online
+                    </p>
+                  </div>
+                  <span className="text-xs text-zinc-400 border border-zinc-800 rounded-md px-2 py-0.5">
+                    Live Preview
+                  </span>
+                </div>
+
+                <div className="p-5 space-y-3.5 bg-zinc-50/70">
+                  <div className="bg-white border border-zinc-200 text-zinc-800 rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm max-w-[85%] shadow-xs">
+                    Hi! How can I help you today?
+                  </div>
+                  <div className="bg-zinc-950 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-sm ml-auto w-fit max-w-[85%]">
+                    Do you offer cash on delivery?
+                  </div>
+                  <div className="bg-white border border-zinc-200 text-zinc-800 rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm max-w-[85%] shadow-xs">
+                    Yes, cash on delivery is available on eligible orders with delivery in 3–5 business days.
+                  </div>
+                </div>
+
+                <div className="px-4 py-3 bg-white border-t border-zinc-200 flex items-center gap-2">
+                  <div className="flex-1 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs text-zinc-400">
+                    Type your message...
+                  </div>
+                  <div className="rounded-lg bg-zinc-950 text-white px-3.5 py-2 text-xs font-medium">
+                    Send
+                  </div>
+                </div>
+              </div>
+
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ repeat: Infinity, duration: 3.2, ease: "easeInOut" }}
+                aria-hidden="true"
+                className="hidden sm:flex absolute -bottom-5 -right-4 w-12 h-12 rounded-full bg-zinc-950 text-white items-center justify-center shadow-xl border border-zinc-800"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </motion.div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section
+          id="features"
+          className="bg-white py-20 sm:py-24 px-4 sm:px-6 border-t border-zinc-200"
+        >
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.4 }}
+              className="text-center max-w-2xl mx-auto"
+            >
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+                Why Businesses Choose SupportAI
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-zinc-600">
+                Everything you need to launch a reliable, knowledge-backed support assistant without complex infrastructure.
+              </p>
+            </motion.div>
+
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {FEATURES.map((feature, index) => (
+                <motion.div
+                  key={feature.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.35, delay: index * 0.08 }}
+                  className="bg-zinc-50/70 rounded-2xl p-6 sm:p-7 border border-zinc-200 hover:border-zinc-300 transition-colors"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-white border border-zinc-200 text-zinc-900 flex items-center justify-center shadow-xs mb-5">
+                    {feature.icon}
+                  </div>
+                  <h3 className="text-base font-semibold text-zinc-950">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
+                    {feature.desc}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 px-4 sm:px-6 border-t border-zinc-200 bg-zinc-50">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center max-w-xl mx-auto mb-12">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+                Up and running in three steps
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="bg-white rounded-2xl p-6 border border-zinc-200 shadow-xs"
+                >
+                  <span className="text-xs font-mono font-semibold text-zinc-400">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-2 text-base font-semibold text-zinc-950">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-zinc-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-zinc-200 bg-white py-8 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-zinc-500">
+          <p>&copy; {new Date().getFullYear()} SupportAI. All rights reserved.</p>
+          <p className="text-xs text-zinc-400">Enterprise-ready AI support widget</p>
+        </div>
+      </footer>
+    </div>
+  );
+}

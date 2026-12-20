@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Support.ai",
-  description: "the chatbot that you can embed in your website  ",
+  title: "SupportAI — AI Customer Support Widget",
+  description:
+    "Add an AI-powered customer support chatbot to your website in minutes, grounded in your own business knowledge.",
 };
 
 export default function RootLayout({
