@@ -19,14 +19,18 @@
     return;
   }
 
-  let apiUrl = "http://localhost:3000/api/chat";
   const srcAttr = scriptTag.getAttribute("src");
-  if (srcAttr) {
-    try {
-      apiUrl = new URL("/api/chat", new URL(srcAttr, window.location.href).origin).toString();
-    } catch {
-      // Fallback to default apiUrl
-    }
+  if (!srcAttr) {
+    console.warn("[SupportAI] Missing script src attribute.");
+    return;
+  }
+
+  let apiUrl = "";
+  try {
+    apiUrl = new URL("/api/chat", new URL(srcAttr, window.location.href).origin).toString();
+  } catch {
+    console.warn("[SupportAI] Invalid script src attribute.");
+    return;
   }
 
   const root = document.createElement("div");
